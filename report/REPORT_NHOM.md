@@ -61,21 +61,21 @@ PDF gốc được giữ trong `data/vnu/`; nội dung đã làm sạch và nạ
 
 ### Các cấu hình được so sánh
 
-| Thành viên / cấu hình | Tham số | Lý do |
-|---|---|---|
-| **Lâm Việt Hoàng — FixedSize** | `chunk_size=500`, `overlap=50` | Đường cơ sở ổn định, giữ một phần ngữ cảnh ở ranh giới. |
-| **Trần Huy Hoàng — Sentence** | `max_sentences_per_chunk=3` | Ưu tiên câu hoàn chỉnh, phù hợp thông báo ngắn. |
-| **Lã Minh Đức — Recursive** | `separators=["\n\n", "\n", ". ", " ", ""]`, `chunk_size=500` | Ưu tiên đoạn, dòng rồi câu; hợp với Markdown đã làm sạch. |
-| **Hoàng Tuấn Trung — Heading/section** | Cắt tại `#`, `##`; phần dài dùng `RecursiveChunker(500)` | Đáp ứng yêu cầu K3 về thử theo heading/section và giữ tiêu đề gắn với quy định bên dưới. |
+| Thành viên / cấu hình                  | Tham số                                                      | Lý do                                                                                    |
+| -------------------------------------- | ------------------------------------------------------------ | ---------------------------------------------------------------------------------------- |
+| **Lâm Việt Hoàng — FixedSize**         | `chunk_size=500`, `overlap=50`                               | Đường cơ sở ổn định, giữ một phần ngữ cảnh ở ranh giới.                                  |
+| **Trần Huy Hoàng — Sentence**          | `max_sentences_per_chunk=3`                                  | Ưu tiên câu hoàn chỉnh, phù hợp thông báo ngắn.                                          |
+| **Lã Minh Đức — Recursive**            | `separators=["\n\n", "\n", ". ", " ", ""]`, `chunk_size=500` | Ưu tiên đoạn, dòng rồi câu; hợp với Markdown đã làm sạch.                                |
+| **Hoàng Tuấn Trung — Heading/section** | Cắt tại `#`, `##`; phần dài dùng `RecursiveChunker(500)`     | Đáp ứng yêu cầu K3 về thử theo heading/section và giữ tiêu đề gắn với quy định bên dưới. |
 
 Script tái lập: `scripts/evaluate_vnu.py`.
 
-| Thành viên | Chiến lược | Số chunk toàn corpus | Query có chunk đúng trong top-3 | Điểm retrieval |
-|---|---|---:|---:|---:|
-| Lâm Việt Hoàng | FixedSize | 11 | 4 / 5 | 8 / 10 |
-| Trần Huy Hoàng | Sentence | 14 | 5 / 5 | 10 / 10 |
-| Lã Minh Đức | Recursive | 13 | 5 / 5 | 10 / 10 |
-| Hoàng Tuấn Trung | Heading/section | 14 | 5 / 5 | 10 / 10 |
+| Thành viên       | Chiến lược      | Số chunk toàn corpus | Query có chunk đúng trong top-3 | Điểm retrieval |
+| ---------------- | --------------- | -------------------: | ------------------------------: | -------------: |
+| Lâm Việt Hoàng   | FixedSize       |                   11 |                           4 / 5 |         8 / 10 |
+| Trần Huy Hoàng   | Sentence        |                   14 |                           5 / 5 |        10 / 10 |
+| Lã Minh Đức      | Recursive       |                   13 |                           5 / 5 |        10 / 10 |
+| Hoàng Tuấn Trung | Heading/section |                   14 |                           5 / 5 |        10 / 10 |
 
 Heading/section và Recursive đồng hạng về recall top-3. Heading/section thường đưa chunk đúng lên cao hơn nhờ tiêu đề đi cùng nội dung, còn Recursive tiết kiệm một chunk và không phụ thuộc hoàn toàn vào Markdown chuẩn. Nhóm chọn Recursive cho báo cáo cá nhân của Lã Minh Đức, đồng thời giữ heading/section làm phương án mở rộng cho corpus có nhiều quy định phân mục.
 
