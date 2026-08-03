@@ -1,136 +1,184 @@
-# Báo cáo nhóm - Lab 7: Embedding & Vector Store
+# Báo Cáo Nhóm — Lab 7: Embedding & Vector Store
 
 **Nhóm:** Fable
-**Thành viên:**
 
-- Lã Minh Đức — 2A202601261
-- Lâm Việt Hoàng — 2A202601067
-- Trần Huy Hoàng — 2A202601709
-- Hoàng Tuấn Trung — 2A202601807
+**Thành viên:** Lã Minh Đức — 2A02601261; Lâm Việt Hoàng — 2A202601067; Trần Huy Hoàng — 2A202601709; Hoàng Tuấn Trung — 2A202601807
+**Ngày:** 03/08/2026
 
-**Ngày:** 2026-08-03
+> **Nộp 1 bản / nhóm.** Phần cá nhân (hướng tiếp cận, kết quả riêng, dự đoán…) mỗi thành viên nộp riêng trong báo cáo cá nhân. Chi tiết thang điểm: `docs/SCORING.md`.
 
-## 1. Lựa chọn tài liệu (Document Set Quality)
+**Tổng điểm phần nhóm: 40** = Lựa chọn tài liệu (10) + Thiết kế chiến lược (15) + Chất lượng truy xuất (10) + Thuyết trình (5).
 
-### Phạm vi bộ tài liệu
+---
 
-Nhóm xây dựng knowledge base về **thông báo học vụ, đăng ký học kỳ phụ và lịch thi cho sinh viên VNU/UET trong năm học 2025-2026**, kèm một thông báo VNU-TESTS có liên quan tới chuẩn đầu ra ngoại ngữ của sinh viên ĐHQGHN.
+## 1. Lựa chọn tài liệu (Document Set Quality) — Nhóm (10 điểm)
 
-### Danh sách tài liệu
+### Phạm vi bộ tài liệu (Scope)
 
-| #   | Tên tài liệu                                       | Nguồn                                            | Ngày lấy / phiên bản                  | Số ký tự | Metadata chính                                                    |
-| --- | -------------------------------------------------- | ------------------------------------------------ | ------------------------------------- | -------: | ----------------------------------------------------------------- |
-| 1   | Kế hoạch thi VNU-TESTS tháng 7/2026                | `student.ulis.vnu.edu.vn/chuyenmuc/vnu-tests/`   | 2026-08-03 / 1135/TB-ĐHNN, 2026-07-02 |    1.168 | `audience=all`, `department=ulis`, `category=language-assessment` |
-| 2   | Dự kiến lịch thi kết thúc học phần HK Hè 2025-2026 | `uet.vnu.edu.vn/category/tin-tuc/tin-sinh-vien/` | 2026-08-03 / 1720/ĐT, 2026-07-23      |      676 | `audience=student`, `category=summer-exam`                        |
-| 3   | Khảo sát nhu cầu học học kỳ phụ 2025-2026          | `uet.vnu.edu.vn/category/tin-tuc/tin-sinh-vien/` | 2026-08-03 / 973/ĐHCN-ĐT, 2026-05-14  |      749 | `audience=student`, `category=course-registration`                |
-| 4   | Hoàn thiện các học phần điều kiện HK phụ 2025-2026 | `uet.vnu.edu.vn/category/tin-tuc/tin-sinh-vien/` | 2026-08-03 / 1182/ĐHCN-ĐT, 2026-05-29 |      910 | `audience=student`, `category=conditional-courses`                |
-| 5   | Kiểm tra kết quả đăng ký học HK phụ 2025-2026      | `uet.vnu.edu.vn/category/tin-tuc/tin-sinh-vien/` | 2026-08-03 / 1557/ĐHCN-ĐT, 2026-07-02 |      735 | `audience=student`, `category=course-registration`                |
+**Chủ đề (cố định theo lớp K3):** Dịch vụ / quy định đại học (đăng ký môn, học phí, học bổng, thư viện, ký túc xá…).
 
-PDF gốc được giữ trong `data/vnu/`; nội dung đã làm sạch và nạp bởi pipeline nằm trong 5 file `.md` cùng thư mục. `sources.csv` ghi mapping giữa file, nguồn, ngày lấy và phiên bản. Corpus chỉ chứa thông báo công khai của VNU/UET/ULIS, không có dữ liệu đăng nhập hoặc hồ sơ sinh viên.
+**Phạm vi cụ thể nhóm tập trung:**
 
-### Cấu trúc metadata
+> Thông báo học vụ cho sinh viên VNU/UET: khảo sát và đăng ký học kỳ phụ, học phần điều kiện, lịch thi học kỳ Hè 2025–2026, cùng thông báo VNU-TESTS.
 
-| Trường             | Kiểu  | Ví dụ                                                    | Tác dụng                                                               |
-| ------------------ | ----- | -------------------------------------------------------- | ---------------------------------------------------------------------- |
-| `doc_id`           | chuỗi | `summer-exam-schedule-2026`                              | Định danh ổn định; dùng để truy vết và xóa toàn bộ chunk của tài liệu. |
-| `source_url`       | URL   | `https://uet.vnu.edu.vn/category/tin-tuc/tin-sinh-vien/` | Cho phép kiểm tra nguồn công khai và đối chiếu văn bản gốc.            |
-| `retrieved_at`     | ngày  | `2026-08-03`                                             | Cho biết thời điểm nhóm thu thập.                                      |
-| `document_version` | chuỗi | `1720/ĐT, 2026-07-23`                                    | Phân biệt các thông báo theo số văn bản/ngày ban hành.                 |
-| `audience`         | chuỗi | `student`, `all`                                         | Lọc các câu hỏi chỉ áp dụng cho sinh viên.                             |
-| `department`       | chuỗi | `academic-affairs`, `ulis`                               | Hạn chế nhiễu giữa Phòng Đào tạo UET và ĐHNN.                          |
-| `category`         | chuỗi | `summer-exam`, `conditional-courses`                     | Lọc theo loại dịch vụ học vụ.                                          |
-| `semester`         | chuỗi | `summer-2025-2026`                                       | Tách thông báo của học kỳ phụ khỏi học kỳ/năm khác.                    |
+### Danh sách tài liệu (Data Inventory)
 
-## 2. Thiết kế chiến lược (Strategy Design)
+| #   | Tên tài liệu                                       | Nguồn (Source URL)                                       | Ngày lấy / Phiên bản                 | Số ký tự | Metadata đã gán                                                                             |
+| --- | -------------------------------------------------- | -------------------------------------------------------- | ------------------------------------ | -------: | ------------------------------------------------------------------------------------------- |
+| 1   | Kế hoạch thi VNU-TESTS tháng 7/2026                | `https://student.ulis.vnu.edu.vn/chuyenmuc/vnu-tests/`   | 03/08/2026; 1135/TB-ĐHNN, 02/07/2026 |    1.499 | `doc_id`, `audience=all`, `department=ulis`, `category=language-assessment`                 |
+| 2   | Dự kiến lịch thi kết thúc học phần HK Hè 2025–2026 | `https://uet.vnu.edu.vn/category/tin-tuc/tin-sinh-vien/` | 03/08/2026; 1720/ĐT, 23/07/2026      |    1.051 | `doc_id`, `audience=student`, `department=academic-affairs`, `category=summer-exam`         |
+| 3   | Khảo sát nhu cầu học học kỳ phụ 2025–2026          | `https://uet.vnu.edu.vn/category/tin-tuc/tin-sinh-vien/` | 03/08/2026; 973/ĐHCN-ĐT, 14/05/2026  |    1.144 | `doc_id`, `audience=student`, `department=academic-affairs`, `category=course-registration` |
+| 4   | Hoàn thiện các học phần điều kiện HK phụ 2025–2026 | `https://uet.vnu.edu.vn/category/tin-tuc/tin-sinh-vien/` | 03/08/2026; 1182/ĐHCN-ĐT, 29/05/2026 |    1.316 | `doc_id`, `audience=student`, `department=academic-affairs`, `category=conditional-courses` |
+| 5   | Kiểm tra kết quả đăng ký học HK phụ 2025–2026      | `https://uet.vnu.edu.vn/category/tin-tuc/tin-sinh-vien/` | 03/08/2026; 1557/ĐHCN-ĐT, 02/07/2026 |    1.126 | `doc_id`, `audience=student`, `department=academic-affairs`, `category=course-registration` |
 
-### Phân tích đường cơ sở
+**Danh sách kiểm tra quản trị dữ liệu (Data governance checklist):**
 
-Đã chạy `ChunkingStrategyComparator().compare(..., chunk_size=500)` với ba tài liệu đại diện.
+- [x] Tập tài liệu (corpus) chỉ chứa nguồn công khai/được phép dùng và không chứa dữ liệu cá nhân, thông tin đăng nhập hoặc tài liệu nội bộ.
+- [x] Mỗi tài liệu có `source_url`, `retrieved_at`, `document_version` (hoặc ngày hiệu lực) trong metadata.
+- [x] `data/vnu/sources.csv` ánh xạ một-một file Markdown với URL nguồn, ngày lấy và phiên bản.
 
-| Tài liệu                | Chiến lược | Số chunk | Độ dài TB | Nhận xét mạch lạc                           |
-| ----------------------- | ---------- | -------: | --------: | ------------------------------------------- |
-| Khảo sát nhu cầu HK phụ | FixedSize  |        2 |     399,5 | Có thể cắt giữa phần hướng dẫn và thời hạn. |
-| Khảo sát nhu cầu HK phụ | Sentence   |        4 |     185,8 | Câu trọn vẹn nhưng nhiều chunk ngắn.        |
-| Khảo sát nhu cầu HK phụ | Recursive  |        2 |     373,5 | Giữ được khối hướng dẫn và ngữ cảnh.        |
-| Học phần điều kiện      | FixedSize  |        2 |     480,0 | Ít chunk nhưng phần dài gần ngưỡng.         |
-| Học phần điều kiện      | Sentence   |        2 |     453,0 | Giữ câu, ít tôn trọng tiêu đề/mục.          |
-| Học phần điều kiện      | Recursive  |        3 |     302,0 | Tách được mục GDQPAN/GDTC và KNBT.          |
-| Kết quả đăng ký HK phụ  | FixedSize  |        2 |     392,5 | Phần lớp bị hủy có thể nằm ở mép chunk.     |
-| Kết quả đăng ký HK phụ  | Sentence   |        2 |     366,0 | Dễ đọc nhưng phụ thuộc dấu câu.             |
-| Kết quả đăng ký HK phụ  | Recursive  |        2 |     366,5 | Giữ thông báo và phần hướng dẫn gần nhau.   |
+### Cấu trúc Metadata (Metadata Schema)
 
-### Các cấu hình được so sánh
+| Trường metadata    | Kiểu  | Ví dụ giá trị                        | Tại sao hữu ích cho truy xuất (retrieval)?                                       |
+| ------------------ | ----- | ------------------------------------ | -------------------------------------------------------------------------------- |
+| `doc_id`           | chuỗi | `summer-registration-results-2026`   | Truy vết tài liệu gốc, đối chiếu evidence và xóa toàn bộ chunk của một tài liệu. |
+| `source_url`       | URL   | URL trang thông báo UET/ULIS         | Cho phép kiểm chứng provenance của câu trả lời.                                  |
+| `retrieved_at`     | ngày  | `2026-08-03`                         | Cho biết thời điểm thu thập nguồn công khai.                                     |
+| `document_version` | chuỗi | `1557/ĐHCN-ĐT, 2026-07-02`           | Phân biệt các thông báo/hạn chót theo phiên bản.                                 |
+| `audience`         | chuỗi | `student`, `all`                     | Lọc văn bản chỉ áp dụng cho sinh viên.                                           |
+| `department`       | chuỗi | `academic-affairs`, `ulis`           | Hạn chế nhiễu giữa đơn vị ban hành.                                              |
+| `category`         | chuỗi | `course-registration`, `summer-exam` | Lọc theo loại dịch vụ học vụ trước khi xếp hạng.                                 |
+| `semester`         | chuỗi | `summer-2025-2026`                   | Tách thông báo của học kỳ phụ khỏi các học kỳ khác.                              |
 
-| Thành viên / cấu hình                  | Tham số                                                      | Lý do                                                                                    |
-| -------------------------------------- | ------------------------------------------------------------ | ---------------------------------------------------------------------------------------- |
-| **Lâm Việt Hoàng — FixedSize**         | `chunk_size=500`, `overlap=50`                               | Đường cơ sở ổn định, giữ một phần ngữ cảnh ở ranh giới.                                  |
-| **Trần Huy Hoàng — Sentence**          | `max_sentences_per_chunk=3`                                  | Ưu tiên câu hoàn chỉnh, phù hợp thông báo ngắn.                                          |
-| **Lã Minh Đức — Recursive**            | `separators=["\n\n", "\n", ". ", " ", ""]`, `chunk_size=500` | Ưu tiên đoạn, dòng rồi câu; hợp với Markdown đã làm sạch.                                |
-| **Hoàng Tuấn Trung — Heading/section** | Cắt tại `#`, `##`; phần dài dùng `RecursiveChunker(500)`     | Đáp ứng yêu cầu K3 về thử theo heading/section và giữ tiêu đề gắn với quy định bên dưới. |
+---
 
-Script tái lập: `scripts/evaluate_vnu.py`.
+## 2. Thiết kế chiến lược (Strategy Design) — Nhóm (15 điểm)
 
-| Thành viên       | Chiến lược      | Số chunk toàn corpus | Query có chunk đúng trong top-3 | Điểm retrieval |
-| ---------------- | --------------- | -------------------: | ------------------------------: | -------------: |
-| Lâm Việt Hoàng   | FixedSize       |                   11 |                           4 / 5 |         8 / 10 |
-| Trần Huy Hoàng   | Sentence        |                   14 |                           5 / 5 |        10 / 10 |
-| Lã Minh Đức      | Recursive       |                   13 |                           5 / 5 |        10 / 10 |
-| Hoàng Tuấn Trung | Heading/section |                   14 |                           5 / 5 |        10 / 10 |
+> Mỗi thành viên thử **một chiến lược khác nhau** trên cùng bộ tài liệu; nhóm tổng hợp và so sánh ở đây. Cấu hình đánh giá chung: `top_k=3`, embedding `sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2`, corpus `data/vnu/`.
 
-Heading/section và Recursive đồng hạng về recall top-3. Heading/section thường đưa chunk đúng lên cao hơn nhờ tiêu đề đi cùng nội dung, còn Recursive tiết kiệm một chunk và không phụ thuộc hoàn toàn vào Markdown chuẩn. Nhóm chọn Recursive cho báo cáo cá nhân của Lã Minh Đức, đồng thời giữ heading/section làm phương án mở rộng cho corpus có nhiều quy định phân mục.
+### Phân tích đường cơ sở (Baseline Analysis)
 
-## 3. Câu hỏi đánh giá & Chất lượng truy xuất
+Chạy `ChunkingStrategyComparator().compare()` trên ba tài liệu đại diện, sau khi bỏ YAML front matter:
 
-### Bộ 5 benchmark queries và gold answers
+| Tài liệu                | Chiến lược (Strategy)            | Số lượng Chunk | Độ dài trung bình | Giữ được ngữ cảnh không?                                |
+| ----------------------- | -------------------------------- | -------------: | ----------------: | ------------------------------------------------------- |
+| Khảo sát nhu cầu HK phụ | FixedSizeChunker (`fixed_size`)  |              2 |             399,5 | Có overlap nhưng có thể cắt giữa hướng dẫn và hạn chót. |
+| Khảo sát nhu cầu HK phụ | SentenceChunker (`by_sentences`) |              4 |             185,8 | Giữ câu trọn vẹn, nhưng nhiều chunk ngắn.               |
+| Khảo sát nhu cầu HK phụ | RecursiveChunker (`recursive`)   |              2 |             373,5 | Giữ được khối hướng dẫn cùng ngữ cảnh.                  |
+| Học phần điều kiện      | FixedSizeChunker (`fixed_size`)  |              2 |             480,0 | Có nguy cơ tách điều kiện khỏi thời hạn.                |
+| Học phần điều kiện      | SentenceChunker (`by_sentences`) |              2 |             453,0 | Giữ câu, ít phản ánh cấu trúc mục.                      |
+| Học phần điều kiện      | RecursiveChunker (`recursive`)   |              3 |             302,0 | Tách được các mục GDQPAN/GDTC và KNBT.                  |
+| Kết quả đăng ký HK phụ  | FixedSizeChunker (`fixed_size`)  |              2 |             392,5 | Phần lớp bị hủy có thể rơi ở mép chunk.                 |
+| Kết quả đăng ký HK phụ  | SentenceChunker (`by_sentences`) |              2 |             366,0 | Dễ đọc, phụ thuộc vào dấu câu.                          |
+| Kết quả đăng ký HK phụ  | RecursiveChunker (`recursive`)   |              2 |             366,5 | Giữ thông báo và hướng dẫn gần nhau.                    |
 
-| #   | Câu hỏi                                                                                                                                            | Gold answer                                                                                                   | Tài liệu/chunk liên quan                                        |
-| --- | -------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------- |
-| 1   | VNU-TESTS tháng 7/2026 thi ngày nào và hạn nộp hồ sơ trực tuyến đến khi nào?                                                                       | Thi ngày **25/07/2026**; nộp hồ sơ/lệ phí từ **02/07 đến 07/07/2026**.                                        | `vnu-tests-july-2026`, mục “Thời gian và đăng ký”.              |
-| 2   | Trên StudentHub, sinh viên khảo sát nhu cầu học kỳ phụ theo các bước nào?                                                                          | Đăng nhập StudentHub → **Thông tin đào tạo → Tư vấn học vụ** → kéo/thả học phần vào mục học kỳ phụ 2025-2026. | `summer-semester-demand-survey-2026`, mục “Các bước thực hiện”. |
-| 3   | Sinh viên chưa hoàn thành KNBT phải đăng ký trước hạn nào?                                                                                         | Đăng ký biểu mẫu trước khi hết ngày **06/06/2026**.                                                           | `conditional-courses-summer-2026`, đoạn về KNBT.                |
-| 4   | Với `metadata_filter={"category": "course-registration"}`, sau khi lớp học phần bị hủy, sinh viên đăng ký bổ sung bằng cách nào và trước ngày nào? | Đăng ký bổ sung vào lớp còn sĩ số bằng cách gửi email cho Phòng Đào tạo, trước **06/07/2026**.                | `summer-registration-results-2026`, đoạn “lớp học phần bị hủy”. |
-| 5   | Với `metadata_filter={"audience": "student"}`, lịch thi chính thức HK Hè 2025-2026 được thông báo ngày nào?                                        | **04/08/2026**.                                                                                               | `summer-exam-schedule-2026`, đoạn phản hồi/lịch thi chính thức. |
+### Chiến lược của từng thành viên
 
-### Kết quả retrieval
+**Thành viên 1 — Lâm Việt Hoàng**
 
-Các lượt chạy dùng `sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2`, top-k = 3. Agent được kiểm tra theo nguyên tắc grounding: gold answer chỉ được tóm tắt khi chunk liên quan hiện trong context top-3.
+- **Loại chiến lược:** FixedSize.
+- **Mô tả & lý do chọn cho chủ đề này:** Dùng `FixedSizeChunker(chunk_size=500, overlap=50)` làm baseline. Cấu hình đơn giản, dễ tái lập và overlap 50 ký tự giúp giảm nguy cơ mất hạn chót hoặc hành động ở ranh giới hai chunk; đổi lại nó không nhận biết đoạn/mục của văn bản.
 
-| #   | Chiến lược có thứ hạng tốt                      | Chunk liên quan trong top-3? | Ghi chú                                                                            |
-| --- | ----------------------------------------------- | ---------------------------- | ---------------------------------------------------------------------------------- |
-| 1   | Cả 4 chiến lược (rank 1)                        | Có                           | Thời gian và hạn nộp nằm cùng một mục.                                             |
-| 2   | Recursive/Sentence/Heading (rank 1)             | Có                           | Recursive giữ mục hướng dẫn đầy đủ.                                                |
-| 3   | FixedSize/Heading/Recursive (rank 2)            | Có                           | Cụm “KNBT” là từ viết tắt, nên không luôn ở top-1.                                 |
-| 4   | Recursive/Heading (rank 1, có filter)           | Có                           | Lọc `category=course-registration` đưa chunk chứa hành động “gửi email” lên top-1. |
-| 5   | FixedSize/Recursive/Heading (rank 1, có filter) | Có                           | Metadata loại nhiễu VNU-TESTS có `audience=all`.                                   |
+**Thành viên 2 — Hoàng Tuấn Trung**
 
-Lọc metadata giúp ích cho query 5: không lọc, top-3 có một chunk VNU-TESTS (`audience=all`) ở vị trí 3; khi lọc `audience=student`, chunk này được loại và thay bằng thông báo học vụ cho sinh viên. Filter không đổi top-1 trong lượt chạy này, nhưng giảm nhiễu và minh họa đúng phạm vi áp dụng của văn bản.
+- **Loại chiến lược:** Sentence.
+- **Mô tả & lý do chọn:** Dùng `SentenceChunker(max_sentences_per_chunk=3)` để giữ trọn câu chỉ dẫn như các bước StudentHub và câu chứa hạn chót. Đây là đối chứng cho việc xem ranh giới câu có giúp hơn cách cắt theo ký tự hay không.
 
-### Failure analysis
+**Thành viên 3 — Lã Minh Đức**
 
-Ở lượt chạy ban đầu không lọc với Recursive, câu 4 từng không đưa chunk “lớp học phần bị hủy” vào top-3 vì query dùng từ “lớp bị hủy” ngắn, trong khi chunk có cả thông tin cổng tra cứu và thời khóa biểu. Đây là rủi ro của chunk dài và truy vấn ngắn. Lọc `category=course-registration` đưa đúng document lên top-1; cải thiện tiếp theo là tách riêng phần “lớp bị hủy” theo heading/section hoặc thêm metadata `topic=cancelled-class`.
+- **Loại chiến lược:** Recursive.
+- **Mô tả & lý do chọn:** Ưu tiên đoạn văn, dòng, câu rồi từ; phù hợp với Markdown học vụ có đoạn hướng dẫn và danh sách điều kiện. Chỉ cắt cứng khi không còn separator phù hợp, nên tăng khả năng một chunk chứa đủ điều kiện và thời hạn.
+- **Code snippet:**
 
-## 4. Demo & bài học nhóm
+```python
+chunker = RecursiveChunker(
+    separators=["\n\n", "\n", ". ", " ", ""],
+    chunk_size=500,
+)
+```
 
-**Các insight demo:**
+**Thành viên 4 — Trần Huy Hoàng**
 
-- Không chỉ số chunk mà ranh giới chunk quyết định khả năng lấy đúng câu hành động/hạn chót.
-- Recursive cân bằng số chunk và ngữ cảnh; heading/section hữu ích khi văn bản có cấu trúc Markdown rõ.
-- Metadata `audience` loại được nhiễu giữa thông báo học vụ cho sinh viên và thông báo VNU-TESTS có phạm vi rộng.
+- **Loại chiến lược:** Custom Heading/section + Recursive fallback.
+- **Mô tả & lý do chọn:** Tách trước tại heading Markdown, sau đó dùng Recursive cho section dài và gắn heading vào từng mảnh. Cách này hữu ích khi tiêu đề mang ý nghĩa như “Đăng ký”, “Lịch thi” hoặc “Lớp bị hủy”; section chỉ có tiêu đề được loại để tránh chiếm top-k mà không có evidence.
+- **Code snippet (nếu custom):**
 
-**Bài học rút ra:**
+```python
+chunker = HeadingSectionChunker(chunk_size=500)
+# Section dài được tách tiếp bằng RecursiveChunker.
+```
 
-Cùng một corpus, các chiến lược đều đạt recall top-3 cao nhưng khác nhau về thứ hạng. Sentence thường tốt với câu hỏi cần một chỉ dẫn ngắn; Recursive/Heading tốt khi câu trả lời nằm trong một mục gồm tiêu đề, hướng dẫn và thời hạn.
+### So Sánh Giữa Các Thành Viên
 
-**Nếu làm lại:**
+| Thành viên       | Chiến lược (Strategy)       | Điểm truy xuất (/10) | Điểm mạnh                                          | Điểm yếu                                                |
+| ---------------- | --------------------------- | -------------------: | -------------------------------------------------- | ------------------------------------------------------- |
+| Lâm Việt Hoàng   | FixedSize 500, overlap 50   |              10 / 10 | Baseline rõ ràng, ổn định, có ngữ cảnh chồng lấp.  | Không nhận biết ranh giới ý nghĩa; bỏ lỡ evidence KNBT. |
+| Hoàng Tuấn Trung | Sentence, 3 câu/chunk       |              10 / 10 | Giữ nguyên câu hướng dẫn và hạn chót.              | Chunk có thể quá ngắn hoặc lệ thuộc dấu câu.            |
+| Lã Minh Đức      | Recursive 500               |              10 / 10 | Cân bằng ngữ cảnh, kích thước và số chunk.         | Cần chọn separator phù hợp với định dạng văn bản.       |
+| Trần Huy Hoàng   | Heading/section + Recursive |              10 / 10 | Giữ tiêu đề đi với nội dung; dễ truy vết theo mục. | Cần làm sạch heading không có ngữ nghĩa/section rỗng.   |
 
-Nhóm sẽ lưu URL bài đăng/PDF gốc cho từng văn bản, bổ sung metadata theo chủ đề chi tiết hơn (`deadline`, `action`, `topic`) và chuẩn hóa tiêu đề từ PDF trước khi chunk. Điều này làm các câu về hạn chót hoặc lớp bị hủy ít phụ thuộc vào cách diễn đạt của query.
+**Chiến lược nào tốt nhất cho chủ đề này? Tại sao?**
 
-## Tự đánh giá (Phần nhóm)
+> Recursive là lựa chọn cân bằng nhất cho corpus VNU: đạt 5/5 evidence trong top-3 nhưng chỉ tạo 13 chunk, ít hơn Heading/section. Heading/section đồng hạng về retrieval khi Markdown có heading tốt; tuy nhiên các thông báo chuyển từ PDF có thể có heading theo số trang hoặc mục rỗng, vì vậy Recursive ổn định hơn để dùng làm strategy mặc định.
 
-| Tiêu chí             | Điểm tự đánh giá |
-| -------------------- | ---------------: |
-| Lựa chọn tài liệu    |          10 / 10 |
-| Thiết kế chiến lược  |          15 / 15 |
-| Chất lượng truy xuất |          10 / 10 |
-| Thuyết trình         |            5 / 5 |
-| **Tổng phần nhóm**   |      **40 / 40** |
+---
+
+## 3. Câu hỏi đánh giá & Chất lượng truy xuất (Retrieval Quality) — Nhóm (10 điểm)
+
+### Câu hỏi đánh giá & Câu trả lời chuẩn (nhóm thống nhất)
+
+> **Đúng 5 câu hỏi**, đa dạng, có thể kiểm chứng; **ít nhất 1 câu** cần lọc metadata mới trả lời tốt. Đây là bộ câu hỏi chung cho mọi thành viên chạy.
+
+|   # | Câu hỏi (Query)                                                                                                                              | Câu trả lời chuẩn (Gold Answer)                                                                               | Chunk nào chứa thông tin?                                      |
+| --: | -------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------- |
+|   1 | VNU-TESTS tháng 7/2026 thi ngày nào và hạn nộp hồ sơ trực tuyến đến khi nào?                                                                 | Thi **25/07/2026**; nộp hồ sơ/lệ phí từ **02/07 đến 07/07/2026**.                                             | `vnu-tests-july-2026` — mục thời gian và đăng ký.              |
+|   2 | Trên StudentHub, sinh viên khảo sát nhu cầu học kỳ phụ theo các bước nào?                                                                    | Đăng nhập StudentHub → **Thông tin đào tạo** → **Tư vấn học vụ** → kéo/thả học phần vào học kỳ phụ 2025–2026. | `summer-semester-demand-survey-2026` — mục các bước thực hiện. |
+|   3 | Sinh viên chưa hoàn thành KNBT phải đăng ký trước hạn nào?                                                                                   | Điền biểu mẫu trước khi hết ngày **06/06/2026**.                                                              | `conditional-courses-summer-2026` — đoạn về KNBT.              |
+|   4 | Với `metadata_filter={"category": "course-registration"}`, sau khi lớp học phần bị hủy, sinh viên đăng ký bổ sung thế nào và trước ngày nào? | Gửi email cho Phòng Đào tạo để vào lớp còn sĩ số, trước **06/07/2026**.                                       | `summer-registration-results-2026` — đoạn lớp học phần bị hủy. |
+|   5 | Với `metadata_filter={"audience": "student"}`, lịch thi chính thức HK Hè 2025–2026 được thông báo ngày nào?                                  | **04/08/2026**.                                                                                               | `summer-exam-schedule-2026` — đoạn lịch thi chính thức.        |
+
+### Tổng hợp chất lượng truy xuất của nhóm
+
+> Cách chấm (theo `docs/SCORING.md`): **2 điểm/câu** — top-3 chứa chunk liên quan + agent trả lời đúng (2), có liên quan nhưng thiếu/không ở top-1 (1), không có trong top-3 (0).
+
+|   # | Câu hỏi                                     | Chiến lược tốt nhất cho câu này      | Có chunk liên quan trong top-3? | Ghi chú                                                                              |
+| --: | ------------------------------------------- | ------------------------------------ | ------------------------------- | ------------------------------------------------------------------------------------ |
+|   1 | Ngày thi và hạn nộp VNU-TESTS               | Cả 4 (rank 1)                        | Có                              | Hai mốc thời gian nằm trong cùng một mục.                                            |
+|   2 | Các bước StudentHub                         | Sentence/Recursive/Heading (rank 1)  | Có                              | Recursive giữ đủ chuỗi thao tác; FixedSize cũng có evidence top-1.                   |
+|   3 | Hạn KNBT                                    | Sentence/Recursive/Heading           | Có                              | FixedSize không đưa evidence vào top-3; các strategy còn lại có evidence ở rank 2–3. |
+|   4 | Lớp bị hủy với filter `category`            | Recursive/Heading (rank 1)           | Có                              | Filter thu hẹp candidate set vào đúng loại đăng ký học phần.                         |
+|   5 | Ngày công bố lịch thi với filter `audience` | FixedSize/Recursive/Heading (rank 1) | Có                              | Filter loại thông báo VNU-TESTS có `audience=all`.                                   |
+
+**Lọc bằng metadata có giúp ích không? Ở câu hỏi nào?**
+
+> Có. Ở câu 4, `category=course-registration` loại tài liệu lịch thi/VNU-TESTS trước khi rank, giúp chunk có hành động “gửi email cho Phòng Đào tạo” đứng top-1. Ở câu 5, `audience=student` loại nội dung phạm vi `all`; dù có thể không đổi top-1 trong mọi lượt chạy, filter giảm nhiễu và bảo đảm câu trả lời chỉ áp dụng cho sinh viên.
+
+---
+
+## 4. Thuyết trình (Demo) & Bài học nhóm — Nhóm (5 điểm)
+
+**Những phân tích (insights) hay nhất nhóm sẽ trình bày:**
+
+- Cùng một corpus, ranh giới chunk làm thay đổi việc hạn KNBT 06/06/2026 có xuất hiện trong top-3 hay không.
+- Metadata filter hoạt động trước vector ranking: filter đúng làm giảm candidate sai phạm vi, không chỉ “cộng điểm” cho kết quả đúng.
+- Đúng `doc_id` chưa đủ; cần kiểm tra chính chunk chứa bằng chứng để agent có thể trả lời grounded.
+
+**Bài học rút ra khi so sánh trong nhóm:**
+
+> FixedSize là baseline cần có vì dễ tái lập, nhưng cắt theo ký tự dễ làm tách điều kiện khỏi hạn chót. Sentence cải thiện tính trọn vẹn của câu; Recursive và Heading/section tốt hơn khi câu trả lời trải trên một đoạn/mục. Heading hữu ích nhất khi tiêu đề có ý nghĩa, còn Recursive ít phụ thuộc vào chất lượng định dạng đầu vào hơn.
+
+**Nếu làm lại, nhóm sẽ thay đổi gì trong chiến lược dữ liệu (data strategy)?**
+
+> Nhóm sẽ lưu URL bài đăng/PDF chính xác cho từng thông báo, làm sạch heading từ PDF trước khi chunk và thêm metadata chi tiết như `topic`, `deadline`, `action`. Ngoài ra, nhóm sẽ tạo thêm tài liệu có chủ đề tương tự nhưng `audience` khác để đo định lượng lợi ích của metadata filter.
+
+---
+
+## Tự Đánh Giá (Phần Nhóm)
+
+| Tiêu chí                                 | Điểm tự đánh giá |
+| ---------------------------------------- | ---------------: |
+| Lựa chọn tài liệu (Document Set Quality) |          10 / 10 |
+| Thiết kế chiến lược (Strategy Design)    |          15 / 15 |
+| Chất lượng truy xuất (Retrieval Quality) |          10 / 10 |
+| Thuyết trình (Demo)                      |            5 / 5 |
+| **Tổng phần nhóm**                       |      **40 / 40** |

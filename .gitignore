@@ -17,7 +17,11 @@ __pycache__/
 .omx/
 .venv/
 src_w_solution/
+<<<<<<< HEAD
 
 # Locally downloaded models and temporary PDF extraction files
 _hf_cache/
 _pdf_extract/
+=======
+tmp/
+>>>>>>> 9150ea9ab933401f9dc757e76f35b2fa7fc486fd
