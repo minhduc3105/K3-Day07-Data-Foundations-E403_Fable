@@ -1,0 +1,352 @@
+{
+  "student": "Trần Huy Hoàng - 2A202601709",
+  "group": "Fable",
+  "date": "2026-08-03",
+  "strategy": "HeadingSectionChunker(chunk_size=500) + Recursive fallback",
+  "embedding_backend": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+  "corpus": "data\\uet_summer_2025_2026",
+  "collection_size": 73,
+  "baseline": {
+    "uet-summer-course-demand-survey-2025-2026": {
+      "fixed_size": {
+        "count": 4,
+        "avg_length": 440.5
+      },
+      "by_sentences": {
+        "count": 6,
+        "avg_length": 267.83
+      },
+      "recursive": {
+        "count": 5,
+        "avg_length": 321.4
+      }
+    },
+    "uet-summer-exam-schedule-2025-2026": {
+      "fixed_size": {
+        "count": 40,
+        "avg_length": 498.8
+      },
+      "by_sentences": {
+        "count": 5,
+        "avg_length": 3599.6
+      },
+      "recursive": {
+        "count": 53,
+        "avg_length": 338.3
+      }
+    },
+    "uet-summer-prerequisite-courses-2025-2026": {
+      "fixed_size": {
+        "count": 4,
+        "avg_length": 429.5
+      },
+      "by_sentences": {
+        "count": 4,
+        "avg_length": 391.25
+      },
+      "recursive": {
+        "count": 4,
+        "avg_length": 391.0
+      }
+    }
+  },
+  "benchmarks": [
+    {
+      "id": 1,
+      "query": "Sinh viên thực hiện khảo sát nhu cầu học kỳ phụ trên StudentHub theo các bước nào và hạn cuối là khi nào?",
+      "gold_answer": "Đăng nhập StudentHub, chọn Thông tin đào tạo → Tư vấn học vụ, kéo thả học phần vào mục Học kỳ phụ 2025-2026; thực hiện từ 14h00 ngày 15/05/2026 đến hết 21/05/2026.",
+      "gold_doc_id": "uet-summer-course-demand-survey-2025-2026",
+      "evidence": "Thông tin đào tạo → Tư vấn học vụ",
+      "metadata_filter": null,
+      "evidence_found_in_top3": true,
+      "gold_doc_found_in_top3": true,
+      "agent_answer": "Bằng chứng [1]: ## Trang 1 2. Hướng dẫn thực hiện - Bước 1: Truy cập hệ thống StudentHub tại địa chỉ: https://studenthub.uet.edu.vn/ và đăng nhập bằng tài khoản sinh viên. - Bước 2: Chọn mục Thông tin đào tạo → Tư vấn học vụ. - Bước 3: Kéo và thả các học phần có nhu cầu đăng ký vào mục Học kỳ phụ năm học 2025–2026. 3. Thời gian thực hiện Từ 14h00 ngày 15/05/2026 đến hết ngày 21/05/2026. Đề nghị sinh viên thực hiện khảo sát đầy đủ, nghiêm túc và đúng với nhu cầu học tập",
+      "filter_changed_ranking": false,
+      "top3": [
+        {
+          "rank": 1,
+          "score": 0.741146,
+          "doc_id": "uet-summer-course-demand-survey-2025-2026",
+          "chunk_index": 1,
+          "content": "## Trang 1\n\n2. Hướng dẫn thực hiện\n- Bước 1: Truy cập hệ thống StudentHub tại địa chỉ: https://studenthub.uet.edu.vn/\nvà đăng nhập bằng tài khoản sinh viên.\n- Bước 2: Chọn mục Thông tin đào tạo → Tư vấn học vụ.\n- Bước 3: Kéo và thả các học phần có nhu cầu đăng ký vào mục Học kỳ phụ năm\nhọc 2025–2026.\n3. Thời gian thực hiện\nTừ 14h00 ngày 15/05/2026 đến hết ngày 21/05/2026.\nĐề nghị sinh viên thực hiện khảo sát đầy đủ, nghiêm túc và đúng với nhu cầu học tập"
+        },
+        {
+          "rank": 2,
+          "score": 0.730711,
+          "doc_id": "uet-summer-course-demand-survey-2025-2026",
+          "chunk_index": 0,
+          "content": "## Trang 1\n\nĐẠI HỌC QUỐC GIA HÀ NỘI CỘNG HOÀ XÃ HỘI CHỦ NGHĨA VIỆT NAM\nTRƯỜNG ĐẠI HỌC CÔNG NGHỆ Độc lập - Tự do – Hạnh phúc\nSố: /ĐHCN-ĐT Hà Nội, ngày tháng năm 2026\nV/v: Khảo sát nhu cầu học\nHọc kỳ phụ năm học 2025-2026\nKính gửi: Toàn thể các bạn sinh viên\nPhòng Đào tạo thông báo về việc khảo sát nhu cầu đăng ký học học kỳ phụ năm học\n2025–2026 như sau:\n1. Nội dung khảo sát\nSinh viên thực hiện khảo sát nhu cầu đăng ký học các học phần trong học kỳ phụ năm\nhọc 2025–2026 trên hệ thống StudentHub."
+        },
+        {
+          "rank": 3,
+          "score": 0.69034,
+          "doc_id": "uet-summer-course-demand-survey-2025-2026",
+          "chunk_index": 2,
+          "content": "## Trang 1\n\nthực tế. Kết quả khảo sát là căn cứ để Nhà trường xây dựng kế hoạch mở lớp học kỳ phụ,\nbố trí giảng viên và cơ sở vật chất. Do đó, sinh viên cần chịu trách nhiệm đối với thông tin\nkhảo sát đã đăng ký nhằm bảo đảm công tác tổ chức đào tạo được thực hiện hiệu quả và\nphù hợp với nhu cầu.\nTrong quá trình như thực hiện, nếu gặp vướng mắc, sinh viên liên hệ:\n- Phòng Đào tạo: 107-G2, Trường Đại học Công nghệ, ĐHQGHN\n- Số điện thoại: 024.3202.6858; Email: daotao_dhcn@vnu.edu.vn."
+        }
+      ],
+      "unfiltered_top3": [
+        {
+          "rank": 1,
+          "score": 0.741146,
+          "doc_id": "uet-summer-course-demand-survey-2025-2026",
+          "chunk_index": 1,
+          "content": "## Trang 1\n\n2. Hướng dẫn thực hiện\n- Bước 1: Truy cập hệ thống StudentHub tại địa chỉ: https://studenthub.uet.edu.vn/\nvà đăng nhập bằng tài khoản sinh viên.\n- Bước 2: Chọn mục Thông tin đào tạo → Tư vấn học vụ.\n- Bước 3: Kéo và thả các học phần có nhu cầu đăng ký vào mục Học kỳ phụ năm\nhọc 2025–2026.\n3. Thời gian thực hiện\nTừ 14h00 ngày 15/05/2026 đến hết ngày 21/05/2026.\nĐề nghị sinh viên thực hiện khảo sát đầy đủ, nghiêm túc và đúng với nhu cầu học tập"
+        },
+        {
+          "rank": 2,
+          "score": 0.730711,
+          "doc_id": "uet-summer-course-demand-survey-2025-2026",
+          "chunk_index": 0,
+          "content": "## Trang 1\n\nĐẠI HỌC QUỐC GIA HÀ NỘI CỘNG HOÀ XÃ HỘI CHỦ NGHĨA VIỆT NAM\nTRƯỜNG ĐẠI HỌC CÔNG NGHỆ Độc lập - Tự do – Hạnh phúc\nSố: /ĐHCN-ĐT Hà Nội, ngày tháng năm 2026\nV/v: Khảo sát nhu cầu học\nHọc kỳ phụ năm học 2025-2026\nKính gửi: Toàn thể các bạn sinh viên\nPhòng Đào tạo thông báo về việc khảo sát nhu cầu đăng ký học học kỳ phụ năm học\n2025–2026 như sau:\n1. Nội dung khảo sát\nSinh viên thực hiện khảo sát nhu cầu đăng ký học các học phần trong học kỳ phụ năm\nhọc 2025–2026 trên hệ thống StudentHub."
+        },
+        {
+          "rank": 3,
+          "score": 0.69034,
+          "doc_id": "uet-summer-course-demand-survey-2025-2026",
+          "chunk_index": 2,
+          "content": "## Trang 1\n\nthực tế. Kết quả khảo sát là căn cứ để Nhà trường xây dựng kế hoạch mở lớp học kỳ phụ,\nbố trí giảng viên và cơ sở vật chất. Do đó, sinh viên cần chịu trách nhiệm đối với thông tin\nkhảo sát đã đăng ký nhằm bảo đảm công tác tổ chức đào tạo được thực hiện hiệu quả và\nphù hợp với nhu cầu.\nTrong quá trình như thực hiện, nếu gặp vướng mắc, sinh viên liên hệ:\n- Phòng Đào tạo: 107-G2, Trường Đại học Công nghệ, ĐHQGHN\n- Số điện thoại: 024.3202.6858; Email: daotao_dhcn@vnu.edu.vn."
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "query": "Đợt học ghép GDQPAN nào trong học kỳ phụ có bao gồm GDTC và thời gian học ra sao?",
+      "gold_answer": "Hai đợt có GDTC là Trường ĐH Khoa học Tự nhiên từ 13/07/2026 đến 23/08/2026 và Trường ĐH Việt Nhật từ 20/07/2026 đến 30/08/2026.",
+      "gold_doc_id": "uet-summer-prerequisite-courses-2025-2026",
+      "evidence": "13/07/2026 - 23/08/2026",
+      "metadata_filter": null,
+      "evidence_found_in_top3": true,
+      "gold_doc_found_in_top3": true,
+      "agent_answer": "Bằng chứng [1]: ## Trang 1 khẩn trương đăng ký học ghép trong học kỳ phụ theo hướng dẫn sau: 1. Với các học phần GDQPAN & GDTC, SV có thể đăng ký học ghép cùng một trong các đợt học sau: Bao gồm STT Đơn vị Thời gian đào tạo GDTC 1 Trường Đại học Giáo dục, ĐHQGHN (đợt 2) 29/06/2026 - 26/07/2026 Không Trường Đại học Khoa học Tự nhiên, ĐHQGHN 2 13/07/2026 - 23/08/2026 Có (đợt 2) 3 Trường Đại học Việt Nhật, ĐHQGHN 20/07/2026 - 30/08/2026 Có 4 Trường ĐHKHXH&NV, ĐHQGHN (đợt 5) 03/08/2026 - 30/08/2026 Không",
+      "filter_changed_ranking": false,
+      "top3": [
+        {
+          "rank": 1,
+          "score": 0.678206,
+          "doc_id": "uet-summer-prerequisite-courses-2025-2026",
+          "chunk_index": 1,
+          "content": "## Trang 1\n\nkhẩn trương đăng ký học ghép trong học kỳ phụ theo hướng dẫn sau:\n1. Với các học phần GDQPAN & GDTC, SV có thể đăng ký học ghép cùng một trong\ncác đợt học sau:\nBao gồm\nSTT Đơn vị Thời gian đào tạo\nGDTC\n1 Trường Đại học Giáo dục, ĐHQGHN (đợt 2) 29/06/2026 - 26/07/2026 Không\nTrường Đại học Khoa học Tự nhiên, ĐHQGHN\n2 13/07/2026 - 23/08/2026 Có\n(đợt 2)\n3 Trường Đại học Việt Nhật, ĐHQGHN 20/07/2026 - 30/08/2026 Có\n4 Trường ĐHKHXH&NV, ĐHQGHN (đợt 5) 03/08/2026 - 30/08/2026 Không"
+        },
+        {
+          "rank": 2,
+          "score": 0.560192,
+          "doc_id": "vnu-tests-july-2026",
+          "chunk_index": 14,
+          "content": "## Trang 3\n\n- Thí sinh đạt yêu cầu kỳ thi VNU-TESTS Bậc 3, Bậc 4, Bậc 5 được cấp GCN năng lực\nngoại ngữ bậc tương ứng do Hiệu trưởng Trường ĐHNN ký.\n7. Thủ tục nhận GCN năng lực ngoại ngữ\n- Sau 25 ngày làm việc (trừ thứ 7, Chủ nhật) kể từ ngày thi, thí sinh đến nhận GCN vào\nthứ 3 và thứ 5 (giờ hành chính) trong vòng 2 tháng kể từ ngày phát GCN.\nĐịa điểm: Phòng 501, Tầng 5, Giảng đường A1, Trường ĐHNN-ĐHQGHN\n- Khi nhận GCN, thí sinh xuất trình giấy tờ tùy thân (Căn cước công dân/ Chứng minh"
+        },
+        {
+          "rank": 3,
+          "score": 0.483363,
+          "doc_id": "uet-summer-prerequisite-courses-2025-2026",
+          "chunk_index": 0,
+          "content": "## Trang 1\n\nĐẠI HỌC QUỐC GIA HÀ NỘI CỘNG HOÀ XÃ HỘI CHỦ NGHĨA VIỆT NAM\nTRƯỜNG ĐẠI HỌC CÔNG NGHỆ Độc lập - Tự do – Hạnh phúc\nSố: /ĐHCN-ĐT Hà Nội, ngày tháng năm 2026\nV/v: Hoàn thiện các học phần điều kiện\ntrong học kỳ phụ năm học 2025-2026\nKính gửi: Toàn thể sinh viên (SV)\nPhòng Đào tạo đề nghị các SV chưa hoàn thành các học phần điều kiện Giáo dục Quốc\nphòng và An ninh (GDQPAN) và Kỹ năng bổ trợ (KNBT) chủ động rà soát kế hoạch học tập và"
+        }
+      ],
+      "unfiltered_top3": [
+        {
+          "rank": 1,
+          "score": 0.678206,
+          "doc_id": "uet-summer-prerequisite-courses-2025-2026",
+          "chunk_index": 1,
+          "content": "## Trang 1\n\nkhẩn trương đăng ký học ghép trong học kỳ phụ theo hướng dẫn sau:\n1. Với các học phần GDQPAN & GDTC, SV có thể đăng ký học ghép cùng một trong\ncác đợt học sau:\nBao gồm\nSTT Đơn vị Thời gian đào tạo\nGDTC\n1 Trường Đại học Giáo dục, ĐHQGHN (đợt 2) 29/06/2026 - 26/07/2026 Không\nTrường Đại học Khoa học Tự nhiên, ĐHQGHN\n2 13/07/2026 - 23/08/2026 Có\n(đợt 2)\n3 Trường Đại học Việt Nhật, ĐHQGHN 20/07/2026 - 30/08/2026 Có\n4 Trường ĐHKHXH&NV, ĐHQGHN (đợt 5) 03/08/2026 - 30/08/2026 Không"
+        },
+        {
+          "rank": 2,
+          "score": 0.560192,
+          "doc_id": "vnu-tests-july-2026",
+          "chunk_index": 14,
+          "content": "## Trang 3\n\n- Thí sinh đạt yêu cầu kỳ thi VNU-TESTS Bậc 3, Bậc 4, Bậc 5 được cấp GCN năng lực\nngoại ngữ bậc tương ứng do Hiệu trưởng Trường ĐHNN ký.\n7. Thủ tục nhận GCN năng lực ngoại ngữ\n- Sau 25 ngày làm việc (trừ thứ 7, Chủ nhật) kể từ ngày thi, thí sinh đến nhận GCN vào\nthứ 3 và thứ 5 (giờ hành chính) trong vòng 2 tháng kể từ ngày phát GCN.\nĐịa điểm: Phòng 501, Tầng 5, Giảng đường A1, Trường ĐHNN-ĐHQGHN\n- Khi nhận GCN, thí sinh xuất trình giấy tờ tùy thân (Căn cước công dân/ Chứng minh"
+        },
+        {
+          "rank": 3,
+          "score": 0.483363,
+          "doc_id": "uet-summer-prerequisite-courses-2025-2026",
+          "chunk_index": 0,
+          "content": "## Trang 1\n\nĐẠI HỌC QUỐC GIA HÀ NỘI CỘNG HOÀ XÃ HỘI CHỦ NGHĨA VIỆT NAM\nTRƯỜNG ĐẠI HỌC CÔNG NGHỆ Độc lập - Tự do – Hạnh phúc\nSố: /ĐHCN-ĐT Hà Nội, ngày tháng năm 2026\nV/v: Hoàn thiện các học phần điều kiện\ntrong học kỳ phụ năm học 2025-2026\nKính gửi: Toàn thể sinh viên (SV)\nPhòng Đào tạo đề nghị các SV chưa hoàn thành các học phần điều kiện Giáo dục Quốc\nphòng và An ninh (GDQPAN) và Kỹ năng bổ trợ (KNBT) chủ động rà soát kế hoạch học tập và"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "query": "Những lớp học phần nào bị hủy trong học kỳ phụ 2025-2026 và sinh viên phải đăng ký bổ sung trước ngày nào?",
+      "gold_answer": "Bốn lớp bị hủy: Đại số 4 mã MAT1093 lớp 82 và 83; Kết cấu bê tông cốt thép mã CTE3052 lớp 80; Tư duy tính toán mã UET.COM1050 lớp 80. Sinh viên gửi email đăng ký bổ sung trước ngày 06/07/2026.",
+      "gold_doc_id": "uet-summer-registration-results-2025-2026",
+      "evidence": "Ấn định danh sách gồm có 04 lớp",
+      "metadata_filter": null,
+      "evidence_found_in_top3": true,
+      "gold_doc_found_in_top3": true,
+      "agent_answer": "Bằng chứng [1]: ## Trang 1 1. Cổng thông tin đào tạo: http://dangkyhoc.vnu.edu.vn/ 2. Link tra cứu danh sách lớp học phần: https://112.137.129.87/qldt/ 3. Danh sách các lớp học phần bị hủy (Phụ lục đính kèm). Sinh viên thuộc các lớp học phần bị hủy có thể thực hiện đăng ký bổ sung sang các lớp học phần khác (nếu còn sĩ số) bằng việc gửi email cho Phòng Đào tạo. 4. Lưu ý: Thời khóa biểu Học kỳ phụ năm học 2025–2026 bắt đầu thực hiện từ ngày",
+      "filter_changed_ranking": false,
+      "top3": [
+        {
+          "rank": 1,
+          "score": 0.745826,
+          "doc_id": "uet-summer-registration-results-2025-2026",
+          "chunk_index": 1,
+          "content": "## Trang 1\n\n1. Cổng thông tin đào tạo: http://dangkyhoc.vnu.edu.vn/\n2. Link tra cứu danh sách lớp học phần: https://112.137.129.87/qldt/\n3. Danh sách các lớp học phần bị hủy (Phụ lục đính kèm).\nSinh viên thuộc các lớp học phần bị hủy có thể thực hiện đăng ký bổ sung sang các lớp\nhọc phần khác (nếu còn sĩ số) bằng việc gửi email cho Phòng Đào tạo.\n4. Lưu ý:\nThời khóa biểu Học kỳ phụ năm học 2025–2026 bắt đầu thực hiện từ ngày"
+        },
+        {
+          "rank": 2,
+          "score": 0.681127,
+          "doc_id": "uet-summer-registration-results-2025-2026",
+          "chunk_index": 4,
+          "content": "## Trang 2\n\n4 Tư duy tính toán 5 UET.COM1050 80 ThS.Nguyễn Xuân\nTrường (HKVT)\nẤn định danh sách gồm có 04 lớp./.\nLưu ý: sinh viên thuộc các lớp học phần bị hủy có thể thực hiện đăng ký bổ sung sang\ncác lớp học phần khác (nếu còn sĩ số) bằng việc gửi email cho Phòng Đào tạo trước\nngày 06/07/2026."
+        },
+        {
+          "rank": 3,
+          "score": 0.619777,
+          "doc_id": "uet-summer-course-demand-survey-2025-2026",
+          "chunk_index": 0,
+          "content": "## Trang 1\n\nĐẠI HỌC QUỐC GIA HÀ NỘI CỘNG HOÀ XÃ HỘI CHỦ NGHĨA VIỆT NAM\nTRƯỜNG ĐẠI HỌC CÔNG NGHỆ Độc lập - Tự do – Hạnh phúc\nSố: /ĐHCN-ĐT Hà Nội, ngày tháng năm 2026\nV/v: Khảo sát nhu cầu học\nHọc kỳ phụ năm học 2025-2026\nKính gửi: Toàn thể các bạn sinh viên\nPhòng Đào tạo thông báo về việc khảo sát nhu cầu đăng ký học học kỳ phụ năm học\n2025–2026 như sau:\n1. Nội dung khảo sát\nSinh viên thực hiện khảo sát nhu cầu đăng ký học các học phần trong học kỳ phụ năm\nhọc 2025–2026 trên hệ thống StudentHub."
+        }
+      ],
+      "unfiltered_top3": [
+        {
+          "rank": 1,
+          "score": 0.745826,
+          "doc_id": "uet-summer-registration-results-2025-2026",
+          "chunk_index": 1,
+          "content": "## Trang 1\n\n1. Cổng thông tin đào tạo: http://dangkyhoc.vnu.edu.vn/\n2. Link tra cứu danh sách lớp học phần: https://112.137.129.87/qldt/\n3. Danh sách các lớp học phần bị hủy (Phụ lục đính kèm).\nSinh viên thuộc các lớp học phần bị hủy có thể thực hiện đăng ký bổ sung sang các lớp\nhọc phần khác (nếu còn sĩ số) bằng việc gửi email cho Phòng Đào tạo.\n4. Lưu ý:\nThời khóa biểu Học kỳ phụ năm học 2025–2026 bắt đầu thực hiện từ ngày"
+        },
+        {
+          "rank": 2,
+          "score": 0.681127,
+          "doc_id": "uet-summer-registration-results-2025-2026",
+          "chunk_index": 4,
+          "content": "## Trang 2\n\n4 Tư duy tính toán 5 UET.COM1050 80 ThS.Nguyễn Xuân\nTrường (HKVT)\nẤn định danh sách gồm có 04 lớp./.\nLưu ý: sinh viên thuộc các lớp học phần bị hủy có thể thực hiện đăng ký bổ sung sang\ncác lớp học phần khác (nếu còn sĩ số) bằng việc gửi email cho Phòng Đào tạo trước\nngày 06/07/2026."
+        },
+        {
+          "rank": 3,
+          "score": 0.619777,
+          "doc_id": "uet-summer-course-demand-survey-2025-2026",
+          "chunk_index": 0,
+          "content": "## Trang 1\n\nĐẠI HỌC QUỐC GIA HÀ NỘI CỘNG HOÀ XÃ HỘI CHỦ NGHĨA VIỆT NAM\nTRƯỜNG ĐẠI HỌC CÔNG NGHỆ Độc lập - Tự do – Hạnh phúc\nSố: /ĐHCN-ĐT Hà Nội, ngày tháng năm 2026\nV/v: Khảo sát nhu cầu học\nHọc kỳ phụ năm học 2025-2026\nKính gửi: Toàn thể các bạn sinh viên\nPhòng Đào tạo thông báo về việc khảo sát nhu cầu đăng ký học học kỳ phụ năm học\n2025–2026 như sau:\n1. Nội dung khảo sát\nSinh viên thực hiện khảo sát nhu cầu đăng ký học các học phần trong học kỳ phụ năm\nhọc 2025–2026 trên hệ thống StudentHub."
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "query": "Kỳ thi VNU-TESTS tháng 7/2026 tổ chức ngày nào và thời hạn nộp hồ sơ trực tuyến là bao giờ?",
+      "gold_answer": "Ngày thi là 25/07/2026; thời hạn nộp hồ sơ và lệ phí trực tuyến từ 02/07/2026 đến 07/07/2026.",
+      "gold_doc_id": "vnu-tests-july-2026",
+      "evidence": "Ngày thi: 25/7/2026",
+      "metadata_filter": null,
+      "evidence_found_in_top3": false,
+      "gold_doc_found_in_top3": true,
+      "agent_answer": "Bằng chứng [1]: ## Trang 3 trình đào tạo bậc thạc sĩ ở ĐHQGHN tham gia kì thi VNU-TESTS. (Nhà trường không xác nhận điểm.) • Đăng ký phúc khảo: Trong thời hạn 03 ngày sau khi công bố kết quả thi, thí sinh đăng ký phúc khảo và nộp lệ phí trực tuyến trên https://dangky.ulis.vnu.edu.vn/vnu- tests/ (chọn mục ĐĂNG KÝ PHÚC KHẢO). Kết quả phúc khảo được công bố sau 10 ngày làm việc kể từ ngày hết hạn đăng ký phúc khảo. 6. Giấy chứng nhận (GCN) năng lực ngoại ngữ",
+      "filter_changed_ranking": false,
+      "top3": [
+        {
+          "rank": 1,
+          "score": 0.738841,
+          "doc_id": "vnu-tests-july-2026",
+          "chunk_index": 13,
+          "content": "## Trang 3\n\ntrình đào tạo bậc thạc sĩ ở ĐHQGHN tham gia kì thi VNU-TESTS. (Nhà trường không\nxác nhận điểm.)\n• Đăng ký phúc khảo: Trong thời hạn 03 ngày sau khi công bố kết quả thi, thí sinh\nđăng ký phúc khảo và nộp lệ phí trực tuyến trên https://dangky.ulis.vnu.edu.vn/vnu-\ntests/ (chọn mục ĐĂNG KÝ PHÚC KHẢO). Kết quả phúc khảo được công bố sau 10\nngày làm việc kể từ ngày hết hạn đăng ký phúc khảo.\n6. Giấy chứng nhận (GCN) năng lực ngoại ngữ"
+        },
+        {
+          "rank": 2,
+          "score": 0.695898,
+          "doc_id": "vnu-tests-july-2026",
+          "chunk_index": 11,
+          "content": "## Trang 2\n\nhttps://student.ulis.vnu.edu.vn/chuyenmuc/vnu-tests/) trong vòng 5 ngày trước ngày thi.\n• Khi đi thi, thí sinh phải mang giấy tờ tùy thân bản gốc, còn hiệu lực. Thí sinh"
+        },
+        {
+          "rank": 3,
+          "score": 0.633424,
+          "doc_id": "uet-summer-exam-schedule-2025-2026",
+          "chunk_index": 1,
+          "content": "## Trang 1\n\nMọi phản hồi liên quan đến kỳ thi vui lòng liên hệ với CV. Đỗ Thị Phương Thanh\n(ĐT: 024 3754 7125, Email: thanhdpt@vnu.edu.vn) đến hết thứ Sáu, ngày 31/07/2026.\nLịch thi chính thức sẽ được thông báo ngày 04/08/2026.\nTrân trọng!\nNơi nhận: TL. HIỆU TRƯỞNG\n- Như kính gửi KT. TRƯỞNG PHÒNG ĐÀO TẠO\n- Lưu: VT, ĐT, ĐT.05.\nPHÓ TRƯỞNG PHÒNG\nLê Thị Phương Thoa"
+        }
+      ],
+      "unfiltered_top3": [
+        {
+          "rank": 1,
+          "score": 0.738841,
+          "doc_id": "vnu-tests-july-2026",
+          "chunk_index": 13,
+          "content": "## Trang 3\n\ntrình đào tạo bậc thạc sĩ ở ĐHQGHN tham gia kì thi VNU-TESTS. (Nhà trường không\nxác nhận điểm.)\n• Đăng ký phúc khảo: Trong thời hạn 03 ngày sau khi công bố kết quả thi, thí sinh\nđăng ký phúc khảo và nộp lệ phí trực tuyến trên https://dangky.ulis.vnu.edu.vn/vnu-\ntests/ (chọn mục ĐĂNG KÝ PHÚC KHẢO). Kết quả phúc khảo được công bố sau 10\nngày làm việc kể từ ngày hết hạn đăng ký phúc khảo.\n6. Giấy chứng nhận (GCN) năng lực ngoại ngữ"
+        },
+        {
+          "rank": 2,
+          "score": 0.695898,
+          "doc_id": "vnu-tests-july-2026",
+          "chunk_index": 11,
+          "content": "## Trang 2\n\nhttps://student.ulis.vnu.edu.vn/chuyenmuc/vnu-tests/) trong vòng 5 ngày trước ngày thi.\n• Khi đi thi, thí sinh phải mang giấy tờ tùy thân bản gốc, còn hiệu lực. Thí sinh"
+        },
+        {
+          "rank": 3,
+          "score": 0.633424,
+          "doc_id": "uet-summer-exam-schedule-2025-2026",
+          "chunk_index": 1,
+          "content": "## Trang 1\n\nMọi phản hồi liên quan đến kỳ thi vui lòng liên hệ với CV. Đỗ Thị Phương Thanh\n(ĐT: 024 3754 7125, Email: thanhdpt@vnu.edu.vn) đến hết thứ Sáu, ngày 31/07/2026.\nLịch thi chính thức sẽ được thông báo ngày 04/08/2026.\nTrân trọng!\nNơi nhận: TL. HIỆU TRƯỞNG\n- Như kính gửi KT. TRƯỞNG PHÒNG ĐÀO TẠO\n- Lưu: VT, ĐT, ĐT.05.\nPHÓ TRƯỞNG PHÒNG\nLê Thị Phương Thoa"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "query": "Tôi cần phản hồi về việc học hoặc đăng ký học kỳ phụ thì liên hệ ở đâu?",
+      "gold_answer": "Sinh viên liên hệ Phòng Đào tạo tại phòng 107-G2, số 024.3202.6858, email daotao_dhcn@vnu.edu.vn.",
+      "gold_doc_id": "uet-summer-course-demand-survey-2025-2026",
+      "evidence": "Phòng Đào tạo: 107-G2",
+      "metadata_filter": {
+        "audience": "student"
+      },
+      "evidence_found_in_top3": true,
+      "gold_doc_found_in_top3": true,
+      "agent_answer": "Bằng chứng [1]: ## Trang 1 thực tế. Kết quả khảo sát là căn cứ để Nhà trường xây dựng kế hoạch mở lớp học kỳ phụ, bố trí giảng viên và cơ sở vật chất. Do đó, sinh viên cần chịu trách nhiệm đối với thông tin khảo sát đã đăng ký nhằm bảo đảm công tác tổ chức đào tạo được thực hiện hiệu quả và phù hợp với nhu cầu. Trong quá trình như thực hiện, nếu gặp vướng mắc, sinh viên liên hệ: - Phòng Đào tạo: 107-G2, Trường Đại học Công nghệ, ĐHQGHN - Số điện thoại: 024.3202.6858; Email: daotao_dhcn@vnu.edu.vn.",
+      "filter_changed_ranking": false,
+      "top3": [
+        {
+          "rank": 1,
+          "score": 0.551741,
+          "doc_id": "uet-summer-course-demand-survey-2025-2026",
+          "chunk_index": 2,
+          "content": "## Trang 1\n\nthực tế. Kết quả khảo sát là căn cứ để Nhà trường xây dựng kế hoạch mở lớp học kỳ phụ,\nbố trí giảng viên và cơ sở vật chất. Do đó, sinh viên cần chịu trách nhiệm đối với thông tin\nkhảo sát đã đăng ký nhằm bảo đảm công tác tổ chức đào tạo được thực hiện hiệu quả và\nphù hợp với nhu cầu.\nTrong quá trình như thực hiện, nếu gặp vướng mắc, sinh viên liên hệ:\n- Phòng Đào tạo: 107-G2, Trường Đại học Công nghệ, ĐHQGHN\n- Số điện thoại: 024.3202.6858; Email: daotao_dhcn@vnu.edu.vn."
+        },
+        {
+          "rank": 2,
+          "score": 0.511873,
+          "doc_id": "uet-summer-registration-results-2025-2026",
+          "chunk_index": 0,
+          "content": "## Trang 1\n\nĐẠI HỌC QUỐC GIA HÀ NỘI CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM\nTRƯỜNG ĐẠI HỌC CÔNG NGHỆ Đôc lập – Tự do – Hạnh phúc\nSố: /ĐHCN-ĐT Hà Nội, ngày tháng năm 2026\nV/v: Kiểm tra kết quả đăng ký học\nhọc kỳ phụ năm học 2025-2026\nKính gửi: - Các Thầy/Cô\n- Toàn thể sinh viên đại học\nSau thời gian đăng ký học, Phòng Đào tạo (PĐT) trân trọng gửi đến các Thầy/Cô và\ntoàn thể sinh viên kết quả đăng ký học Học kỳ phụ năm học 2025-2026. Sinh viên thực hiện\nrà soát, kiểm tra lại kết quả đăng ký học tại:"
+        },
+        {
+          "rank": 3,
+          "score": 0.476579,
+          "doc_id": "uet-summer-prerequisite-courses-2025-2026",
+          "chunk_index": 2,
+          "content": "## Trang 1\n\n2. Với các học phần KNBT hiện chưa có lịch học chính thức. SV đăng ký để Phòng Đào\ntạo có số lượng làm cơ sở đề nghị hỗ trợ mở lớp trong học kỳ phụ.\n3. SV đăng ký tại link form: https://forms.gle/y6tzVZE24jh6a9ww8\nHạn điền đăng ký: hết ngày 06/06/2026.\nMọi phản hồi xin liên hệ Phòng Đào tạo qua một trong các kênh sau:\n- Phòng Đào tạo: 107-G2, Trường Đại học Công nghệ, ĐHQGHN\n- Số điện thoại: 024.3202.6858; Email: daotao_dhcn@vnu.edu.vn.\nTrân trọng cảm ơn!\nNơi nhận: TL. HIỆU TRƯỞNG"
+        }
+      ],
+      "unfiltered_top3": [
+        {
+          "rank": 1,
+          "score": 0.551741,
+          "doc_id": "uet-summer-course-demand-survey-2025-2026",
+          "chunk_index": 2,
+          "content": "## Trang 1\n\nthực tế. Kết quả khảo sát là căn cứ để Nhà trường xây dựng kế hoạch mở lớp học kỳ phụ,\nbố trí giảng viên và cơ sở vật chất. Do đó, sinh viên cần chịu trách nhiệm đối với thông tin\nkhảo sát đã đăng ký nhằm bảo đảm công tác tổ chức đào tạo được thực hiện hiệu quả và\nphù hợp với nhu cầu.\nTrong quá trình như thực hiện, nếu gặp vướng mắc, sinh viên liên hệ:\n- Phòng Đào tạo: 107-G2, Trường Đại học Công nghệ, ĐHQGHN\n- Số điện thoại: 024.3202.6858; Email: daotao_dhcn@vnu.edu.vn."
+        },
+        {
+          "rank": 2,
+          "score": 0.511873,
+          "doc_id": "uet-summer-registration-results-2025-2026",
+          "chunk_index": 0,
+          "content": "## Trang 1\n\nĐẠI HỌC QUỐC GIA HÀ NỘI CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM\nTRƯỜNG ĐẠI HỌC CÔNG NGHỆ Đôc lập – Tự do – Hạnh phúc\nSố: /ĐHCN-ĐT Hà Nội, ngày tháng năm 2026\nV/v: Kiểm tra kết quả đăng ký học\nhọc kỳ phụ năm học 2025-2026\nKính gửi: - Các Thầy/Cô\n- Toàn thể sinh viên đại học\nSau thời gian đăng ký học, Phòng Đào tạo (PĐT) trân trọng gửi đến các Thầy/Cô và\ntoàn thể sinh viên kết quả đăng ký học Học kỳ phụ năm học 2025-2026. Sinh viên thực hiện\nrà soát, kiểm tra lại kết quả đăng ký học tại:"
+        },
+        {
+          "rank": 3,
+          "score": 0.476579,
+          "doc_id": "uet-summer-prerequisite-courses-2025-2026",
+          "chunk_index": 2,
+          "content": "## Trang 1\n\n2. Với các học phần KNBT hiện chưa có lịch học chính thức. SV đăng ký để Phòng Đào\ntạo có số lượng làm cơ sở đề nghị hỗ trợ mở lớp trong học kỳ phụ.\n3. SV đăng ký tại link form: https://forms.gle/y6tzVZE24jh6a9ww8\nHạn điền đăng ký: hết ngày 06/06/2026.\nMọi phản hồi xin liên hệ Phòng Đào tạo qua một trong các kênh sau:\n- Phòng Đào tạo: 107-G2, Trường Đại học Công nghệ, ĐHQGHN\n- Số điện thoại: 024.3202.6858; Email: daotao_dhcn@vnu.edu.vn.\nTrân trọng cảm ơn!\nNơi nhận: TL. HIỆU TRƯỞNG"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "evidence_in_top3": 4,
+    "gold_doc_in_top3": 5,
+    "total": 5
+  }
+}
