@@ -18,16 +18,15 @@ class KnowledgeBaseAgent:
         self.llm_fn = llm_fn
 
     def answer(self, question: str, top_k: int = 3) -> str:
-        results = self.store.search(question, top_k=top_k)
+        chunks = self.store.search(question, top_k=top_k)
         context = "\n\n".join(
-            f"[Nguồn {index}] {result['content']}"
-            for index, result in enumerate(results, start=1)
+            [f"Chunk {i+1}: {chunk['content']}" for i, chunk in enumerate(chunks)]
         )
         prompt = (
-            "Trả lời câu hỏi chỉ dựa trên ngữ cảnh bên dưới. "
-            "Nếu ngữ cảnh không đủ, hãy nói rõ không có đủ thông tin.\n\n"
-            f"Ngữ cảnh:\n{context or '(Không tìm thấy ngữ cảnh liên quan.)'}\n\n"
-            f"Câu hỏi: {question}\n"
-            "Trả lời:"
+            "Use the following context to answer the question. "
+            "If the answer is not contained in the context, say you don't know.\n\n"
+            f"Context:\n{context}\n\n"
+            f"Question: {question}\n"
+            "Answer:"
         )
         return self.llm_fn(prompt)
