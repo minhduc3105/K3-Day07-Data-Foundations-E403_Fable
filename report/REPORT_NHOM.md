@@ -1,4 +1,4 @@
-# Báo Cáo Nhóm — Lab 7: Embedding & Vector Store
+# Báo cáo nhóm - Lab 7: Embedding & Vector Store
 
 **Nhóm:** Fable
 **Thành viên:**

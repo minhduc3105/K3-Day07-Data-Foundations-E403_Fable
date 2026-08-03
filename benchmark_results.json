@@ -1,0 +1,448 @@
+{
+  "data_dir": "data\\multi_university_regulations",
+  "strategy": "HeadingRecursiveChunker",
+  "chunk_size": 700,
+  "embedding_backend": "lexical hashing (2048 dimensions)",
+  "stored_chunks": 23,
+  "benchmarks": [
+    {
+      "query": "At York St John University, what may happen if a student fails to engage with Finance or follow an agreed payment plan?",
+      "gold_answer": "YSJU may remove learning-material access, suspend or withdraw the student, refuse re-enrolment, exclude the student from graduation, withhold records, and refer unpaid debt for external collection.",
+      "expected_doc_id": "ysju-student-financial-regulations",
+      "required_phrase": "failure to engage with finance",
+      "metadata_filter": null,
+      "top_k_has_relevant_chunk": true,
+      "results": [
+        {
+          "id": "ysju-student-financial-regulations::chunk_1::20",
+          "score": 0.351067,
+          "metadata": {
+            "doc_id": "ysju-student-financial-regulations",
+            "title": "York St John University Student Financial Regulations 2025-26",
+            "source_url": "https://www.yorksj.ac.uk/media/content-assets/finance/documents/student_financial_regulations_2025-26-(4).pdf",
+            "retrieved_at": "2026-08-03",
+            "document_version": "2025-26",
+            "audience": "student",
+            "institution": "york-st-john-university",
+            "department": "finance",
+            "category": "tuition-and-refunds",
+            "language": "en",
+            "source_pages": "1-10",
+            "source": "data\\multi_university_regulations\\ysju-student-financial-regulations.md",
+            "chunk_index": 1
+          },
+          "content": "## Late payment\n\nStudents experiencing payment problems should contact the Finance department as soon as possible. The University may agree an achievable payment plan that clears the fees before the next year of study or graduation.\n\nFailure to engage with Finance or follow an agreed payment plan may result in removal of access to learning materials, suspension, refusal of re-enrolment, enforced withdrawal, exclusion from graduation, or withholding of the degree certificate and transcript. Unpaid debt after leaving may be referred to an external debt collection company, including associated interest and legal costs.",
+          "relevant": true
+        },
+        {
+          "id": "ysju-student-financial-regulations::chunk_0::19",
+          "score": 0.250842,
+          "metadata": {
+            "doc_id": "ysju-student-financial-regulations",
+            "title": "York St John University Student Financial Regulations 2025-26",
+            "source_url": "https://www.yorksj.ac.uk/media/content-assets/finance/documents/student_financial_regulations_2025-26-(4).pdf",
+            "retrieved_at": "2026-08-03",
+            "document_version": "2025-26",
+            "audience": "student",
+            "institution": "york-st-john-university",
+            "department": "finance",
+            "category": "tuition-and-refunds",
+            "language": "en",
+            "source_pages": "1-10",
+            "source": "data\\multi_university_regulations\\ysju-student-financial-regulations.md",
+            "chunk_index": 0
+          },
+          "content": "## Tuition fee responsibility\n\nAccepting an offer creates a contractual obligation to pay the fees charged for the course. The student remains personally responsible even when a relative, sponsor, or Student Finance England is expected to pay.\n\nYSJU may withdraw a student for unpaid tuition, prevent enrolment or re-enrolment while tuition debt remains outstanding, and withhold attendance at a degree ceremony, the degree certificate, award confirmation, or credit confirmation until the debt is paid.",
+          "relevant": false
+        },
+        {
+          "id": "ysju-student-financial-regulations::chunk_3::22",
+          "score": 0.183255,
+          "metadata": {
+            "doc_id": "ysju-student-financial-regulations",
+            "title": "York St John University Student Financial Regulations 2025-26",
+            "source_url": "https://www.yorksj.ac.uk/media/content-assets/finance/documents/student_financial_regulations_2025-26-(4).pdf",
+            "retrieved_at": "2026-08-03",
+            "document_version": "2025-26",
+            "audience": "student",
+            "institution": "york-st-john-university",
+            "department": "finance",
+            "category": "tuition-and-refunds",
+            "language": "en",
+            "source_pages": "1-10",
+            "source": "data\\multi_university_regulations\\ysju-student-financial-regulations.md",
+            "chunk_index": 3
+          },
+          "content": "## Refunds and appeals\n\nWhere possible, repayment is made through the original payment method. A card payment is normally returned to the same card. Foreign-currency refunds are based on the amount in GBP originally received, and the University is not responsible for exchange-rate changes.\n\nAn enrolled student may appeal a refund decision because of a material procedural irregularity, relevant new evidence, or exceptional circumstances that could not previously be disclosed. The appeal must be submitted to the Student Casework team within 10 working days of the original decision.",
+          "relevant": false
+        }
+      ],
+      "agent_answer": "Failure to engage with Finance or follow an agreed payment plan may result in removal of access to learning materials, suspension, refusal of re-enrolment, enforced withdrawal, exclusion from graduation, or withholding of the degree certificate and transcript. Students experiencing payment problems should contact the Finance department as soon as possible. The University may agree an achievable payment plan that clears the fees before the next year of study or graduation.",
+      "filter_comparison": null
+    },
+    {
+      "query": "What is the 2026 NWU registration fee, and can it be paid in monthly instalments?",
+      "gold_answer": "The NWU registration fee is R2,525. It is non-refundable and cannot be paid in monthly instalments.",
+      "expected_doc_id": "nwu-fees-financial-rules",
+      "required_phrase": "registration fee is r2,525",
+      "metadata_filter": null,
+      "top_k_has_relevant_chunk": true,
+      "results": [
+        {
+          "id": "nwu-fees-financial-rules::chunk_0::0",
+          "score": 0.386556,
+          "metadata": {
+            "doc_id": "nwu-fees-financial-rules",
+            "title": "North-West University Fees Payable and Financial Rules 2026",
+            "source_url": "https://services.nwu.ac.za/sites/services.nwu.ac.za/files/files/sffs/Fees-Payable-and-Financial-Rules-2026-10.04.2026.pdf",
+            "retrieved_at": "2026-08-03",
+            "document_version": "2026-04-10",
+            "audience": "student",
+            "institution": "north-west-university",
+            "department": "student-finances",
+            "category": "fees-and-payments",
+            "language": "en",
+            "source_pages": "6-19",
+            "source": "data\\multi_university_regulations\\nwu-fees-financial-rules.md",
+            "chunk_index": 0
+          },
+          "content": "## Application and registration fees\nProspective South African students pay a non-refundable application fee of R150. The annual NWU registration fee is also non-refundable, does not qualify for staff discount, and cannot be paid in monthly instalments. Late registration after the officially communicated dates attracts a fine.\n\nThe 2026 registration fee is R2,525. Before first-term registration, the compulsory minimum payment is R24,175 for a university-residence student and R12,855 for a non-residence or distance student. These totals include the R2,525 registration fee. NSFAS-funded students are exempt from the minimum first payment.",
+          "relevant": true
+        },
+        {
+          "id": "nwu-fees-financial-rules::chunk_4::4",
+          "score": 0.231302,
+          "metadata": {
+            "doc_id": "nwu-fees-financial-rules",
+            "title": "North-West University Fees Payable and Financial Rules 2026",
+            "source_url": "https://services.nwu.ac.za/sites/services.nwu.ac.za/files/files/sffs/Fees-Payable-and-Financial-Rules-2026-10.04.2026.pdf",
+            "retrieved_at": "2026-08-03",
+            "document_version": "2026-04-10",
+            "audience": "student",
+            "institution": "north-west-university",
+            "department": "student-finances",
+            "category": "fees-and-payments",
+            "language": "en",
+            "source_pages": "6-19",
+            "source": "data\\multi_university_regulations\\nwu-fees-financial-rules.md",
+            "chunk_index": 4
+          },
+          "content": "## Cancellation of studies\n\nIf a student cancels within the registration period in the academic calendar, only the registration fee is payable. Cancellation after the registration period makes the full programme-version and tuition fees payable, although discounts may depend on the withdrawal date. Registration fees and additional levies are non-refundable.",
+          "relevant": false
+        },
+        {
+          "id": "vinuni-faculty-assessment-and-absence::chunk_0::8",
+          "score": 0.222665,
+          "metadata": {
+            "doc_id": "vinuni-faculty-assessment-and-absence",
+            "title": "VinUniversity Faculty Responsibilities for Assessment and Student Absence",
+            "source_url": "https://policy.vinuni.edu.vn/wp-content/uploads/2024/05/VU_HT03.EN_Academic-Regulations-For-Full-Time-Undergraduate-Programs.pdf",
+            "retrieved_at": "2026-08-03",
+            "document_version": "not-stated",
+            "audience": "faculty",
+            "institution": "vinuniversity",
+            "department": "registrar",
+            "category": "assessment-and-absence",
+            "language": "en",
+            "source_pages": "22-23",
+            "source": "data\\multi_university_regulations\\vinuni-faculty-assessment-and-absence.md",
+            "chunk_index": 0
+          },
+          "content": "## Course assessment\n\nThe instructor designs course assessment aligned with learning outcomes and University standards. Assessment methods, tasks, and percentage weights must be described in the syllabus and provided to students before class. Online assessment may be used when it is as honest, fair, and impartial as direct assessment, and it may contribute no more than 50% of the total weighted course grade.",
+          "relevant": false
+        }
+      ],
+      "agent_answer": "The annual NWU registration fee is also non-refundable, does not qualify for staff discount, and cannot be paid in monthly instalments. The 2026 registration fee is R2,525.",
+      "filter_comparison": null
+    },
+    {
+      "query": "Must VinUniversity first-year students live in the dormitory, and how do residents access rooms?",
+      "gold_answer": "All first-year students are required to live in the VinUni dormitory, and residents use their Student ID card to access their room.",
+      "expected_doc_id": "vinuni-undergraduate-student-guide",
+      "required_phrase": "all first-year students are required to live",
+      "metadata_filter": null,
+      "top_k_has_relevant_chunk": true,
+      "results": [
+        {
+          "id": "vinuni-undergraduate-student-guide::chunk_1::16",
+          "score": 0.3725,
+          "metadata": {
+            "doc_id": "vinuni-undergraduate-student-guide",
+            "title": "VinUniversity Undergraduate Student Guide 2024-2025",
+            "source_url": "https://vinuni.edu.vn/wp-content/uploads/2020/07/STUDENT-GUIDE-2024-2025.pdf",
+            "retrieved_at": "2026-08-03",
+            "document_version": "2024-2025",
+            "audience": "student",
+            "institution": "vinuniversity",
+            "department": "student-affairs",
+            "category": "library-and-residential-life",
+            "language": "en",
+            "source_pages": "11-13, 53-58",
+            "source": "data\\multi_university_regulations\\vinuni-undergraduate-student-guide.md",
+            "chunk_index": 1
+          },
+          "content": "## Housing and dorm rooms\n\nThe VinUniversity dormitory is located at Vinhomes Ocean Park, Gia Lam, Ha Noi. All first-year students are required to live in the VinUni dormitory. The guide describes eight-bed rooms for undergraduate students and double rooms for study-away students, graduate students, and internal doctors.\n\nRooms include a bed, mattress, mattress protector, pillow, wardrobe, shelving, internet, air conditioning, and bathroom facilities. Residents access their room using their Student ID card.",
+          "relevant": true
+        },
+        {
+          "id": "vinuni-undergraduate-student-guide::chunk_0::15",
+          "score": 0.219232,
+          "metadata": {
+            "doc_id": "vinuni-undergraduate-student-guide",
+            "title": "VinUniversity Undergraduate Student Guide 2024-2025",
+            "source_url": "https://vinuni.edu.vn/wp-content/uploads/2020/07/STUDENT-GUIDE-2024-2025.pdf",
+            "retrieved_at": "2026-08-03",
+            "document_version": "2024-2025",
+            "audience": "student",
+            "institution": "vinuniversity",
+            "department": "student-affairs",
+            "category": "library-and-residential-life",
+            "language": "en",
+            "source_pages": "11-13, 53-58",
+            "source": "data\\multi_university_regulations\\vinuni-undergraduate-student-guide.md",
+            "chunk_index": 0
+          },
+          "content": "## Library and learning resources\n\nThe VinUniversity Library is located on the first and second floors of Building A. It provides individual and group study spaces, learning resources, reference support, and access to electronic resources on and off campus.\n\nStudents can obtain help at the Circulation desk on the first floor, email `library@vinuni.edu.vn`, use the library website, or register for library instructional sessions at the website or Circulation desk.",
+          "relevant": false
+        },
+        {
+          "id": "vinuni-faculty-assessment-and-absence::chunk_0::8",
+          "score": 0.209567,
+          "metadata": {
+            "doc_id": "vinuni-faculty-assessment-and-absence",
+            "title": "VinUniversity Faculty Responsibilities for Assessment and Student Absence",
+            "source_url": "https://policy.vinuni.edu.vn/wp-content/uploads/2024/05/VU_HT03.EN_Academic-Regulations-For-Full-Time-Undergraduate-Programs.pdf",
+            "retrieved_at": "2026-08-03",
+            "document_version": "not-stated",
+            "audience": "faculty",
+            "institution": "vinuniversity",
+            "department": "registrar",
+            "category": "assessment-and-absence",
+            "language": "en",
+            "source_pages": "22-23",
+            "source": "data\\multi_university_regulations\\vinuni-faculty-assessment-and-absence.md",
+            "chunk_index": 0
+          },
+          "content": "## Course assessment\n\nThe instructor designs course assessment aligned with learning outcomes and University standards. Assessment methods, tasks, and percentage weights must be described in the syllabus and provided to students before class. Online assessment may be used when it is as honest, fair, and impartial as direct assessment, and it may contribute no more than 50% of the total weighted course grade.",
+          "relevant": false
+        }
+      ],
+      "agent_answer": "All first-year students are required to live in the VinUni dormitory. Residents access their room using their Student ID card. The VinUniversity dormitory is located at Vinhomes Ocean Park, Gia Lam, Ha Noi. Assessment methods, tasks, and percentage weights must be described in the syllabus and provided to students before class.",
+      "filter_comparison": null
+    },
+    {
+      "query": "At VinUniversity, what must a student do when a planned absence is known in advance?",
+      "gold_answer": "The student must inform the instructor or teaching assistant in advance, provide complete justification, and seek permission.",
+      "expected_doc_id": "vinuni-undergraduate-academic-regulations",
+      "required_phrase": "planned absence must be reported in advance",
+      "metadata_filter": {
+        "audience": "student",
+        "institution": "vinuniversity"
+      },
+      "top_k_has_relevant_chunk": true,
+      "results": [
+        {
+          "id": "vinuni-undergraduate-academic-regulations::chunk_3::14",
+          "score": 0.235,
+          "metadata": {
+            "doc_id": "vinuni-undergraduate-academic-regulations",
+            "title": "VinUniversity Academic Regulations for Full-Time Undergraduate Programs",
+            "source_url": "https://policy.vinuni.edu.vn/wp-content/uploads/2024/05/VU_HT03.EN_Academic-Regulations-For-Full-Time-Undergraduate-Programs.pdf",
+            "retrieved_at": "2026-08-03",
+            "document_version": "not-stated",
+            "audience": "student",
+            "institution": "vinuniversity",
+            "department": "registrar",
+            "category": "course-registration-and-attendance",
+            "language": "en",
+            "source_pages": "12-14, 22-23",
+            "source": "data\\multi_university_regulations\\vinuni-undergraduate-academic-regulations.md",
+            "chunk_index": 3
+          },
+          "content": "## Attendance and absence\n\nStudents are responsible for attending scheduled classes unless the instructor approves an excuse. They must register attendance using the instructor's electronic or manual method and provide evidence when they fail to register correctly.\n\nA planned absence must be reported in advance with justification and a request for permission. For an emergency absence, the student or representative should contact the instructor or teaching assistant by email before the session or as soon as feasible. If they cannot be reached, the Office of the University Registrar should be alerted.",
+          "relevant": true
+        },
+        {
+          "id": "vinuni-undergraduate-academic-regulations::chunk_2::13",
+          "score": 0.185496,
+          "metadata": {
+            "doc_id": "vinuni-undergraduate-academic-regulations",
+            "title": "VinUniversity Academic Regulations for Full-Time Undergraduate Programs",
+            "source_url": "https://policy.vinuni.edu.vn/wp-content/uploads/2024/05/VU_HT03.EN_Academic-Regulations-For-Full-Time-Undergraduate-Programs.pdf",
+            "retrieved_at": "2026-08-03",
+            "document_version": "not-stated",
+            "audience": "student",
+            "institution": "vinuniversity",
+            "department": "registrar",
+            "category": "course-registration-and-attendance",
+            "language": "en",
+            "source_pages": "12-14, 22-23",
+            "source": "data\\multi_university_regulations\\vinuni-undergraduate-academic-regulations.md",
+            "chunk_index": 2
+          },
+          "content": "## Add, drop, and withdrawal\nCourse withdrawal must occur before completion of more than 30% of the study time for that course. After that point, withdrawal is no longer permitted and the student is graded from course performance. A student may withdraw from at most 18 credits during the entire program.",
+          "relevant": false
+        },
+        {
+          "id": "vinuni-undergraduate-academic-regulations::chunk_1::12",
+          "score": 0.184835,
+          "metadata": {
+            "doc_id": "vinuni-undergraduate-academic-regulations",
+            "title": "VinUniversity Academic Regulations for Full-Time Undergraduate Programs",
+            "source_url": "https://policy.vinuni.edu.vn/wp-content/uploads/2024/05/VU_HT03.EN_Academic-Regulations-For-Full-Time-Undergraduate-Programs.pdf",
+            "retrieved_at": "2026-08-03",
+            "document_version": "not-stated",
+            "audience": "student",
+            "institution": "vinuniversity",
+            "department": "registrar",
+            "category": "course-registration-and-attendance",
+            "language": "en",
+            "source_pages": "12-14, 22-23",
+            "source": "data\\multi_university_regulations\\vinuni-undergraduate-academic-regulations.md",
+            "chunk_index": 1
+          },
+          "content": "## Add, drop, and withdrawal\nFor a regular semester, the drop deadline is no later than the close of the 15th business day. For a summer semester, it is no later than the close of the 10th business day. Changes made during the add/drop period do not appear in the academic record.\n\nDropping after the add/drop period is a withdrawal and produces a `W` grade on the transcript. Adding a course after that period requires a petition approved by the academic advisor or Office of Registrar, with the instructor retaining discretion to allow the addition.",
+          "relevant": false
+        }
+      ],
+      "agent_answer": "A planned absence must be reported in advance with justification and a request for permission. Students are responsible for attending scheduled classes unless the instructor approves an excuse.",
+      "filter_comparison": {
+        "unfiltered_doc_ids": [
+          "vinuni-faculty-assessment-and-absence",
+          "ysju-student-financial-regulations",
+          "vinuni-undergraduate-academic-regulations"
+        ],
+        "filtered_doc_ids": [
+          "vinuni-undergraduate-academic-regulations",
+          "vinuni-undergraduate-academic-regulations",
+          "vinuni-undergraduate-academic-regulations"
+        ]
+      }
+    },
+    {
+      "query": "What IELTS Academic score is required for full undergraduate admission at VinUniversity?",
+      "gold_answer": "An overall IELTS Academic score of 6.5 with no individual band below 6.0 is required.",
+      "expected_doc_id": "vinuni-english-admission-requirements",
+      "required_phrase": "overall score of 6.5",
+      "metadata_filter": null,
+      "top_k_has_relevant_chunk": true,
+      "results": [
+        {
+          "id": "vinuni-english-admission-requirements::chunk_1::6",
+          "score": 0.160299,
+          "metadata": {
+            "doc_id": "vinuni-english-admission-requirements",
+            "title": "VinUniversity English Language Requirements for Undergraduate Admissions",
+            "source_url": "https://policy.vinuni.edu.vn/wp-content/uploads/2026/05/GDL-REG-002-V4.1_ENGLISH-LANGUAGE-REQUIREMENTS-FOR-UNDERGRADUATE-ADMISSIONS_4.5.2026.pdf",
+            "retrieved_at": "2026-08-03",
+            "document_version": "GDL-REG-002-V4.1",
+            "audience": "student",
+            "institution": "vinuniversity",
+            "department": "admissions",
+            "category": "english-entry-requirements",
+            "language": "en",
+            "source_pages": "1-6",
+            "source": "data\\multi_university_regulations\\vinuni-english-admission-requirements.md",
+            "chunk_index": 1
+          },
+          "content": "## Minimum test scores\n\nThe IELTS Academic requirement is an overall score of 6.5 with no individual band below 6.0. IELTS General Training is not accepted.\n\nFor TOEFL iBT taken before January 2026, the requirement is 79 with no individual skill below 15. For TOEFL iBT from January 2026, the requirement is 4.5 out of 6 with no individual skill below 3.5. TOEFL PBT, ITP, and at-home tests are not accepted.\n\nPTE Academic requires an overall score of 58 with no communicative skill below 50. Cambridge English requires an overall Cambridge English Scale score of 176 with no component below 169. VSTEP must be equivalent to Level 5, C1.",
+          "relevant": true
+        },
+        {
+          "id": "vinuni-undergraduate-student-guide::chunk_1::16",
+          "score": 0.129809,
+          "metadata": {
+            "doc_id": "vinuni-undergraduate-student-guide",
+            "title": "VinUniversity Undergraduate Student Guide 2024-2025",
+            "source_url": "https://vinuni.edu.vn/wp-content/uploads/2020/07/STUDENT-GUIDE-2024-2025.pdf",
+            "retrieved_at": "2026-08-03",
+            "document_version": "2024-2025",
+            "audience": "student",
+            "institution": "vinuniversity",
+            "department": "student-affairs",
+            "category": "library-and-residential-life",
+            "language": "en",
+            "source_pages": "11-13, 53-58",
+            "source": "data\\multi_university_regulations\\vinuni-undergraduate-student-guide.md",
+            "chunk_index": 1
+          },
+          "content": "## Housing and dorm rooms\n\nThe VinUniversity dormitory is located at Vinhomes Ocean Park, Gia Lam, Ha Noi. All first-year students are required to live in the VinUni dormitory. The guide describes eight-bed rooms for undergraduate students and double rooms for study-away students, graduate students, and internal doctors.\n\nRooms include a bed, mattress, mattress protector, pillow, wardrobe, shelving, internet, air conditioning, and bathroom facilities. Residents access their room using their Student ID card.",
+          "relevant": false
+        },
+        {
+          "id": "vinuni-undergraduate-student-guide::chunk_0::15",
+          "score": 0.103652,
+          "metadata": {
+            "doc_id": "vinuni-undergraduate-student-guide",
+            "title": "VinUniversity Undergraduate Student Guide 2024-2025",
+            "source_url": "https://vinuni.edu.vn/wp-content/uploads/2020/07/STUDENT-GUIDE-2024-2025.pdf",
+            "retrieved_at": "2026-08-03",
+            "document_version": "2024-2025",
+            "audience": "student",
+            "institution": "vinuniversity",
+            "department": "student-affairs",
+            "category": "library-and-residential-life",
+            "language": "en",
+            "source_pages": "11-13, 53-58",
+            "source": "data\\multi_university_regulations\\vinuni-undergraduate-student-guide.md",
+            "chunk_index": 0
+          },
+          "content": "## Library and learning resources\n\nThe VinUniversity Library is located on the first and second floors of Building A. It provides individual and group study spaces, learning resources, reference support, and access to electronic resources on and off campus.\n\nStudents can obtain help at the Circulation desk on the first floor, email `library@vinuni.edu.vn`, use the library website, or register for library instructional sessions at the website or Circulation desk.",
+          "relevant": false
+        }
+      ],
+      "agent_answer": "The IELTS Academic requirement is an overall score of 6.5 with no individual band below 6.0. The VinUniversity dormitory is located at Vinhomes Ocean Park, Gia Lam, Ha Noi. All first-year students are required to live in the VinUni dormitory. The guide describes eight-bed rooms for undergraduate students and double rooms for study-away students, graduate students, and internal doctors.",
+      "filter_comparison": null
+    }
+  ],
+  "strategy_comparison": [
+    {
+      "strategy": "FixedSizeChunker(500, overlap=50)",
+      "stored_chunks": 25,
+      "top_3_hits": 5,
+      "relevant_ranks": [
+        1,
+        1,
+        1,
+        1,
+        2
+      ]
+    },
+    {
+      "strategy": "SentenceChunker(3 sentences)",
+      "stored_chunks": 30,
+      "top_3_hits": 5,
+      "relevant_ranks": [
+        1,
+        2,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "strategy": "RecursiveChunker(500)",
+      "stored_chunks": 30,
+      "top_3_hits": 5,
+      "relevant_ranks": [
+        1,
+        2,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "strategy": "HeadingRecursiveChunker(700)",
+      "stored_chunks": 23,
+      "top_3_hits": 5,
+      "relevant_ranks": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    }
+  ]
+}
